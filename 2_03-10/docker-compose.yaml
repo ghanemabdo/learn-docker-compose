@@ -9,5 +9,10 @@ services:
     image: ghanemabdo/backend:latest
     environment:
       - REQUEST_ORIGIN=http://localhost:5001
+      - REDIS_HOST=redis
     ports:
       - "8080:8080"
+    depends_on:
+      - redis
+  redis:
+    image: redis:7-alpine
