@@ -25,5 +25,7 @@ services:
     environment:
       - POSTGRES_PASSWORD=postgres
     container_name: db_postgres
+    volumes:
+      - ./database:/var/lib/postgresql
   redis:
     image: redis:7-alpine
