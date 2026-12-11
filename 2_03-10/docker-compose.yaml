@@ -2,13 +2,13 @@ services:
   frontend:
     image: ghanemabdo/frontend:latest
     environment:
-      - REACT_APP_BACKEND_URL=http://localhost:8080
+      - REACT_APP_BACKEND_URL=http://localhost:8000/api
     ports:
       - "5001:5001"
   backend:
     image: ghanemabdo/backend:latest
     environment:
-      - REQUEST_ORIGIN=http://localhost:5001
+      - REQUEST_ORIGIN=http://localhost:8000
       - REDIS_HOST=redis
       - POSTGRES_HOST=db
       - POSTGRES_USER=postgres
