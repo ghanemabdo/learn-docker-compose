@@ -1,11 +1,8 @@
 services:
   frontend:
     image: ghanemabdo/frontend:latest
-    build:
-      context: ../../learn-containers
-      dockerfile: 1_14/Dockerfile.frontend
-      args:
-        - REACT_APP_BACKEND_URL=http://localhost:8000/api
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8000/api
   backend:
     image: ghanemabdo/backend:latest
     environment:
